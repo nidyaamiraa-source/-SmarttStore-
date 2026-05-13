@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gudang - Panel Admin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#334155,#475569,#64748b);
+    min-height:100vh;
+    padding:20px;
+}
+
+/* LOGIN */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,0.65);
+    backdrop-filter:blur(6px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+}
+
+.login-box{
+    width:350px;
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 40px rgba(0,0,0,0.25);
+}
+
+.login-box h2{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    color:#64748b;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+.hidden{
+    display:none;
+}
+
+/* MAIN */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.top-card{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    padding:30px;
+    border-radius:25px;
+    color:white;
+    margin-bottom:25px;
+    box-shadow:0 10px 30px rgba(37,99,235,0.3);
+}
+
+.top-card h1{
+    font-size:32px;
+}
+
+.top-card p{
+    margin-top:8px;
+    opacity:0.9;
+}
+
+/* FORM */
+
+.form-box{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    margin-bottom:25px;
+}
+
+.form-title{
+    font-size:20px;
+    color:#1e293b;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+.input-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+input{
+    padding:14px;
+    border-radius:14px;
+    border:2px solid #e2e8f0;
+    background:#f8fafc;
+    font-size:14px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#3b82f6;
+    background:white;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-add{
+    width:100%;
+    margin-top:20px;
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    padding:15px;
+    border-radius:14px;
+    font-size:15px;
+    font-weight:600;
+}
+
+.btn-add:hover{
+    transform:translateY(-2px);
+}
+
+/* TABLE */
+
+.table-box{
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    overflow:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#eff6ff;
+    color:#2563eb;
+    padding:15px;
+    text-align:left;
+    font-size:14px;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #f1f5f9;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#f8fafc;
+}
+
+.badge{
+    padding:6px 12px;
+    border-radius:30px;
+    color:white;
+    font-size:12px;
+    font-weight:600;
+}
+
+.logout{
+    margin-top:20px;
+    background:#0f172a;
+    color:white;
+    padding:12px 20px;
+    border-radius:12px;
+}
+
+.logout:hover{
+    background:#1e293b;
+}
+
+.btn-kasir{
+    margin-top:20px;
+    margin-left:10px;
+    background:#2563eb;
+    color:white;
+    padding:12px 20px;
+    border-radius:12px;
+}
+
+.btn-kasir:hover{
+    background:#1d4ed8;
+}
+
+@media(max-width:700px){
+
+    .input-grid{
+        grid-template-columns:1fr;
+    }
+
+    .top-card h1{
+        font-size:24px;
+    }
+
+    table{
+        font-size:12px;
+    }
+
+    .btn-kasir{
+        margin-left:0;
+        width:100%;
+    }
+
+    .logout{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="lockScreen" class="overlay">
+
+    <div class="login-box">
+
+        <h2>🔒 Gudang Terkunci</h2>
+
+        <p>
+            Masukkan sandi kasir1234 untuk membuka akses
+        </p>
+
+        <input
+            type="password"
+            id="passInput"
+            placeholder="Masukkan sandi"
+        >
+
+        <br><br>
+
+        <button
+            class="btn-add"
+            onclick="cekSandi()"
+        >
+            Buka Akses
+        </button>
+
+        <br><br>
+
+        <a href="kasir.html">
+
+            <button
+                style="
+                width:100%;
+                padding:14px;
+                border-radius:14px;
+                background:#0f172a;
+                color:white;
+                font-weight:600;
+                ">
+                ← Kembali ke Kasir
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- CONTENT -->
+
+<div id="mainContent" class="container hidden">
+
+    <div class="top-card">
+
+        <h1>📦 Dashboard Gudang</h1>
+
+        <p>
+            Kelola stok barang,
+            harga jual,
+            dan keuntungan
+        </p>
+
+    </div>
+
+    <!-- FORM -->
+
+    <div class="form-box">
+
+        <div class="form-title">
+            ➕ Tambah / Update Barang
+        </div>
+
+        <div class="input-grid">
+
+            <input
+                type="text"
+                id="prodName"
+                placeholder="Nama Barang"
+            >
+
+            <input
+                type="number"
+                id="prodQty"
+                placeholder="Jumlah Stok"
+            >
+
+            <input
+                type="number"
+                id="hargaAsli"
+                placeholder="Harga Asli"
+            >
+
+            <input
+                type="number"
+                id="hargaJual"
+                placeholder="Harga Jual"
+            >
+
+        </div>
+
+        <button
+            class="btn-add"
+            onclick="updateStok()"
+        >
+            Simpan Data Barang
+        </button>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-box">
+
+        <div class="form-title">
+            📋 Data Inventori
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Barang</th>
+
+                    <th>Stok</th>
+
+                    <th>Harga Asli</th>
+
+                    <th>Harga Jual</th>
+
+                    <th>Keuntungan</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="stockTableBody">
+
+            </tbody>
+
+        </table>
+
+        <button
+            class="logout"
+            onclick="logout()"
+        >
+            Keluar & Kunci
+        </button>
+
+        <a href="kasir.html">
+
+            <button class="btn-kasir">
+                🛒 Ke Halaman Kasir
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+
+const SANDI_RAHASIA = "kasir1234";
+
+/* DATA AWAL 30 BARANG */
+
+const dataAwal = [
+
+    {name:"Sapu",qty:18,hargaAsli:10000,hargaJual:15000},
+    {name:"Buku Tulis",qty:104,hargaAsli:3000,hargaJual:5000},
+    {name:"Pensil",qty:80,hargaAsli:1500,hargaJual:3000},
+    {name:"Pulpen",qty:75,hargaAsli:2000,hargaJual:4000},
+    {name:"Penghapus",qty:40,hargaAsli:1000,hargaJual:2500},
+    {name:"Penggaris",qty:35,hargaAsli:2500,hargaJual:5000},
+    {name:"Tas Sekolah",qty:20,hargaAsli:50000,hargaJual:75000},
+    {name:"Sepatu",qty:25,hargaAsli:90000,hargaJual:120000},
+    {name:"Kaos Kaki",qty:60,hargaAsli:5000,hargaJual:10000},
+    {name:"Botol Minum",qty:30,hargaAsli:15000,hargaJual:25000},
+    {name:"Snack",qty:120,hargaAsli:2000,hargaJual:3500},
+    {name:"Roti",qty:70,hargaAsli:3000,hargaJual:5000},
+    {name:"Air Mineral",qty:90,hargaAsli:2000,hargaJual:4000},
+    {name:"Kopi Sachet",qty:85,hargaAsli:1500,hargaJual:3000},
+    {name:"Teh Botol",qty:65,hargaAsli:3500,hargaJual:6000},
+    {name:"Mie Instan",qty:110,hargaAsli:2500,hargaJual:4000},
+    {name:"Sabun Mandi",qty:45,hargaAsli:4000,hargaJual:7000},
+    {name:"Shampoo",qty:40,hargaAsli:7000,hargaJual:12000},
+    {name:"Pasta Gigi",qty:50,hargaAsli:6000,hargaJual:10000},
+    {name:"Sikat Gigi",qty:55,hargaAsli:3000,hargaJual:6000},
+    {name:"Tisu",qty:70,hargaAsli:2500,hargaJual:5000},
+    {name:"Lampu",qty:20,hargaAsli:12000,hargaJual:18000},
+    {name:"Baterai",qty:45,hargaAsli:5000,hargaJual:8000},
+    {name:"Charger",qty:15,hargaAsli:25000,hargaJual:40000},
+    {name:"Headset",qty:18,hargaAsli:35000,hargaJual:55000},
+    {name:"Mouse",qty:22,hargaAsli:30000,hargaJual:50000},
+    {name:"Keyboard",qty:16,hargaAsli:60000,hargaJual:85000},
+    {name:"Flashdisk",qty:28,hargaAsli:45000,hargaJual:70000},
+    {name:"Payung",qty:32,hargaAsli:20000,hargaJual:35000},
+    {name:"Topi",qty:27,hargaAsli:15000,hargaJual:25000}
+
+];
+
+/* PAKSA SIMPAN DATA */
+
+localStorage.setItem(
+    "inventory",
+    JSON.stringify(dataAwal)
+);
+
+/* FORMAT RUPIAH */
+
+function formatRupiah(angka){
+
+    return "Rp " +
+    Number(angka).toLocaleString("id-ID");
+}
+
+/* LOGIN */
+
+function cekSandi(){
+
+    const input =
+    document.getElementById("passInput").value;
+
+    if(input === SANDI_RAHASIA){
+
+        document.getElementById("lockScreen")
+        .style.display = "none";
+
+        document.getElementById("mainContent")
+        .classList.remove("hidden");
+
+        renderTable();
+
+    }else{
+
+        alert("❌ Sandi Salah!");
+    }
+}
+
+/* SIMPAN DATA */
+
+function updateStok(){
+
+    let name =
+    document.getElementById("prodName")
+    .value.trim();
+
+    let qty =
+    document.getElementById("prodQty")
+    .value;
+
+    let hargaAsli =
+    document.getElementById("hargaAsli")
+    .value;
+
+    let hargaJual =
+    document.getElementById("hargaJual")
+    .value;
+
+    if(
+        name === "" ||
+        qty === "" ||
+        hargaAsli === "" ||
+        hargaJual === ""
+    ){
+
+        alert("Lengkapi semua data!");
+
+        return;
+    }
+
+    qty = parseInt(qty);
+
+    hargaAsli = parseInt(hargaAsli);
+
+    hargaJual = parseInt(hargaJual);
+
+    let inventory =
+    JSON.parse(
+        localStorage.getItem("inventory")
+    ) || [];
+
+    const index =
+    inventory.findIndex(
+        item =>
+        item.name.toLowerCase()
+        ===
+        name.toLowerCase()
+    );
+
+    if(index !== -1){
+
+        inventory[index].qty += qty;
+
+        inventory[index].hargaAsli =
+        hargaAsli;
+
+        inventory[index].hargaJual =
+        hargaJual;
+
+    }else{
+
+        inventory.push({
+
+            name : name,
+
+            qty : qty,
+
+            hargaAsli : hargaAsli,
+
+            hargaJual : hargaJual
+
+        });
+    }
+
+    localStorage.setItem(
+        "inventory",
+        JSON.stringify(inventory)
+    );
+
+    document.getElementById("prodName")
+    .value = "";
+
+    document.getElementById("prodQty")
+    .value = "";
+
+    document.getElementById("hargaAsli")
+    .value = "";
+
+    document.getElementById("hargaJual")
+    .value = "";
+
+    renderTable();
+
+    alert("✅ Data berhasil disimpan!");
+}
+
+/* TAMPILKAN DATA */
+
+function renderTable(){
+
+    let inventory =
+    JSON.parse(
+        localStorage.getItem("inventory")
+    ) || [];
+
+    const tbody =
+    document.getElementById("stockTableBody");
+
+    tbody.innerHTML = "";
+
+    inventory.forEach(item => {
+
+        const keuntungan =
+        item.hargaJual - item.hargaAsli;
+
+        let status = "";
+
+        if(item.qty <= 0){
+
+            status = `
+            <span
+                class="badge"
+                style="background:#dc2626;">
+                Habis
+            </span>
+            `;
+
+        }
+
+        else if(item.qty <= 5){
+
+            status = `
+            <span
+                class="badge"
+                style="background:#f59e0b;">
+                Menipis
+            </span>
+            `;
+
+        }
+
+        else{
+
+            status = `
+            <span
+                class="badge"
+                style="background:#16a34a;">
+                Tersedia
+            </span>
+            `;
+        }
+
+        tbody.innerHTML += `
+
+        <tr>
+
+            <td>${item.name}</td>
+
+            <td>${item.qty}</td>
+
+            <td>
+                ${formatRupiah(item.hargaAsli)}
+            </td>
+
+            <td>
+                ${formatRupiah(item.hargaJual)}
+            </td>
+
+            <td>
+
+                <b style="color:#16a34a;">
+                    ${formatRupiah(keuntungan)}
+                </b>
+
+            </td>
+
+            <td>${status}</td>
+
+        </tr>
+
+        `;
+    });
+}
+
+/* LOGOUT */
+
+function logout(){
+
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
